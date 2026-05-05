@@ -138,11 +138,94 @@ def init_db() -> None:
         CREATE TABLE IF NOT EXISTS assessments (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
-            assessment_type TEXT NOT NULL CHECK(assessment_type IN ('sessional', 'quiz', 'task', 'subject_exam')),
+            assessment_type TEXT NOT NULL CHECK(assessment_type IN ('Quiz', 'Test', 'Exam', 'Assignment', 'Project', 'sessional', 'quiz', 'task', 'subject_exam')),
             subject_id INTEGER NOT NULL,
             max_marks REAL NOT NULL CHECK(max_marks > 0),
             date TEXT NOT NULL,
             FOREIGN KEY(subject_id) REFERENCES subjects(id)
+        )
+        """
+    )
+
+    # New tables for advanced features
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS teachers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE,
+            phone TEXT,
+            subject_specialization TEXT,
+            qualification TEXT,
+            experience_years INTEGER DEFAULT 0,
+            hire_date TEXT,
+            salary REAL DEFAULT 0,
+            address TEXT
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS timetable (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            class_name TEXT NOT NULL,
+            day_of_week TEXT NOT NULL CHECK(day_of_week IN ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday')),
+            period TEXT NOT NULL,
+            subject_name TEXT NOT NULL,
+            teacher_name TEXT NOT NULL,
+            room TEXT,
+            start_time TEXT,
+            end_time TEXT
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS homework (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            class_name TEXT NOT NULL,
+            subject_name TEXT NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT,
+            assigned_date TEXT NOT NULL,
+            due_date TEXT NOT NULL,
+            max_marks REAL DEFAULT 0,
+            assigned_by TEXT NOT NULL,
+            status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'completed'))
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            event_type TEXT NOT NULL CHECK(event_type IN ('Academic', 'Sports', 'Cultural', 'Holiday', 'Meeting', 'Other')),
+            start_date TEXT NOT NULL,
+            end_date TEXT NOT NULL,
+            description TEXT,
+            organizer TEXT,
+            venue TEXT,
+            target_audience TEXT
+        )
+        """
+    )
+
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS announcements (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            priority TEXT NOT NULL CHECK(priority IN ('Low', 'Medium', 'High', 'Urgent')),
+            announcement_type TEXT NOT NULL CHECK(announcement_type IN ('General', 'Academic', 'Administrative', 'Event', 'Holiday')),
+            target_audience TEXT NOT NULL,
+            posted_by TEXT NOT NULL,
+            posted_date TEXT NOT NULL,
+            expiry_date TEXT NOT NULL
         )
         """
     )

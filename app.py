@@ -179,78 +179,222 @@ def inject_custom_css() -> None:
     st.markdown(
         """
         <style>
-        section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0f172a 0%, #1d4ed8 100%);
-            color: white;
+        :root {
+            color-scheme: dark;
         }
-        .css-1d391kg {
-            color: #0f172a;
+        html, body, [data-testid="stAppViewContainer"] {
+            background: #050816;
+            color: #f8fafc;
+        }
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #080b1f 0%, #151a3d 100%);
+            color: #e2e8f0;
+            border-right: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .sidebar-card {
+            border-radius: 22px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+        }
+        .sidebar-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.55rem;
+            color: #a5f3fc;
+        }
+        .sidebar-card p {
+            margin: 0;
+            color: #cbd5e1;
+            line-height: 1.6;
         }
         .stButton>button, .stDownloadButton>button {
-            border-radius: 12px;
+            border-radius: 16px;
             font-weight: 700;
-            padding: 0.8rem 1.2rem;
+            padding: 0.95rem 1.4rem;
             border: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+            box-shadow: 0 14px 28px rgba(14, 28, 79, 0.3);
         }
         .stButton>button:hover, .stDownloadButton>button:hover {
-            opacity: 0.92;
+            opacity: 0.97;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(14, 28, 79, 0.35);
         }
         .stButton>button {
-            background: linear-gradient(135deg, #3b82f6 0%, #22c55e 100%);
-            color: white;
+            background: linear-gradient(135deg, #7c3aed 0%, #1d4ed8 100%);
+            color: #f8fafc;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.5);
         }
         .stDownloadButton>button {
-            background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
-            color: white;
+            background: linear-gradient(135deg, #c2410c 0%, #ec4899 100%);
+            color: #f8fafc;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.5);
         }
         .hero-banner {
-            border-radius: 24px;
-            padding: 28px 32px;
-            margin-bottom: 28px;
-            background: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
-            color: white;
-            box-shadow: 0 24px 68px rgba(15, 23, 42, 0.16);
+            border-radius: 28px;
+            padding: 32px 38px;
+            margin-bottom: 26px;
+            background: linear-gradient(135deg, #0f172a 0%, #0f172a 40%, #1e3a8a 100%);
+            color: #f8fafc;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .top-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .top-nav-item {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            font-weight: 700;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+        .top-nav-item:hover {
+            transform: translateY(-1px);
+            background: rgba(56, 189, 248, 0.16);
         }
         .hero-banner h1 {
-            margin: 0 0 0.35rem 0;
-            font-size: 2.4rem;
-            letter-spacing: -0.04em;
+            margin: 0 0 0.45rem 0;
+            font-size: 2.6rem;
+            letter-spacing: -0.05em;
+            text-shadow: 0 2px 20px rgba(56, 189, 248, 0.18);
         }
         .hero-banner p {
             margin: 0;
-            opacity: 0.95;
+            opacity: 0.88;
             font-size: 1.05rem;
         }
-        .task-card {
-            border-radius: 20px;
-            padding: 22px;
-            margin-bottom: 18px;
-            background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-            border: 1px solid rgba(15, 23, 42, 0.08);
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 18px;
         }
-        .task-card h4 {
-            margin-top: 0;
+        .hero-chip {
+            background: rgba(59, 130, 246, 0.16);
+            color: #c7d2fe;
+            padding: 0.7rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 14px 24px rgba(56, 189, 248, 0.12);
+            font-size: 0.95rem;
+            font-weight: 700;
         }
-        .dashboard-card {
+        .task-card, .dashboard-card {
             border-radius: 24px;
             padding: 22px;
             margin-bottom: 18px;
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            color: #e2e8f0;
+        }
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.92), rgba(59, 130, 246, 0.18) 55%, transparent 72%);
+            filter: blur(4px);
+            opacity: 0.95;
+            z-index: 0;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            transition: transform 0.18s ease;
+        }
+        .card-icon {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+        }
+        .dashboard-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.92), rgba(59, 130, 246, 0.18) 55%, transparent 72%);
+            filter: blur(4px);
+            opacity: 0.95;
+            z-index: 0;
+        }
+        .dashboard-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .dashboard-card {
             min-height: 170px;
-            color: white;
-            box-shadow: 0 20px 52px rgba(15, 23, 42, 0.12);
             position: relative;
             overflow: hidden;
         }
         .dashboard-card h3 {
-            margin: 0 0 0.65rem 0;
-            font-size: 1.35rem;
+            margin: 0 0 0.75rem 0;
+            font-size: 1.45rem;
             letter-spacing: -0.02em;
         }
         .dashboard-card p {
             margin: 0;
-            line-height: 1.6;
-            opacity: 0.92;
+            line-height: 1.65;
+            opacity: 0.88;
+        }
+        .stRadio > div {
+            gap: 0.5rem;
+        }
+        .stRadio label {
+            border-radius: 18px;
+            padding: 0.9rem 1rem;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+            color: #e2e8f0;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .stRadio label:hover {
+            transform: translateX(3px);
+        }
+        .stRadio input:checked + label {
+            background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+            color: #f8fafc;
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+        }
+        .css-ffhzg2 {
+            background-color: transparent;
+        }
+        .css-1v3fvcr {
+            background-color: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.1);
         }
         </style>
         """,
@@ -262,8 +406,20 @@ def render_app_header() -> None:
     st.markdown(
         """
         <div class="hero-banner">
+          <div class="top-nav-bar">
+            <div class="top-nav-item">Dashboard</div>
+            <div class="top-nav-item">Students</div>
+            <div class="top-nav-item">Teachers</div>
+            <div class="top-nav-item">Reports</div>
+            <div class="top-nav-item">Analytics</div>
+          </div>
           <h1>Class Management System</h1>
           <p>Automate classroom workflows, manage attendance, grades, and reports from a modern, colorful dashboard.</p>
+          <div class="hero-meta">
+            <div class="hero-chip">✨ Dark mode UX</div>
+            <div class="hero-chip">📈 Insights & analytics</div>
+            <div class="hero-chip">⚡ Fast classroom control</div>
+          </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -271,17 +427,37 @@ def render_app_header() -> None:
 
 
 def render_page_card(title: str, description: str, cta_label: str, destination: str, key: str, color: str) -> None:
+    icon_map = {
+        'Students': '👥',
+        'Teachers': '👨‍🏫',
+        'Timetable': '📅',
+        'Homework': '📝',
+        'Events': '🎉',
+        'Announcements': '📢',
+        'Grade Book': '📚',
+        'Reports': '📊',
+        'Smart Tasks': '⚙️',
+    }
+    icon = icon_map.get(title, '✨')
     st.markdown(
         f"""
         <div class="dashboard-card" style="background: {color};">
+          <div class="card-icon">{icon}</div>
           <h3>{title}</h3>
           <p>{description}</p>
-        </div>
+          <div style="margin-top: 15px;">
         """,
         unsafe_allow_html=True,
     )
-    if st.button(cta_label, key=key):
-        st.session_state["sidebar_menu"] = destination
+
+    # Create button inside the card
+    button_clicked = st.button(cta_label, key=key)
+
+    st.markdown("</div></div>", unsafe_allow_html=True)
+
+    if button_clicked:
+        # Update session state for navigation
+        st.session_state["navigate_to"] = destination
         st.rerun()
 
 
@@ -338,18 +514,29 @@ def render_dashboard(class_filter: str) -> None:
             st.session_state["sidebar_menu"] = "Smart Tasks"
             st.rerun()
 
+    with st.expander("Danger Zone: Reset All School Data", expanded=False):
+        st.warning("This will permanently delete all school data except user accounts.")
+        confirm_reset = st.checkbox("I understand this action cannot be undone.", key="home_reset_confirm")
+        if st.button("Reset All School Data", key="home_reset_button"):
+            if not confirm_reset:
+                st.error("Please confirm the reset before continuing.")
+            else:
+                clear_all_school_data()
+                st.success("All school data has been reset. User accounts are preserved.")
+                st.rerun()
+
     # Module Cards
     st.markdown("### 🏗️ Module Access")
     card_data = [
         ("Students", "Add, edit, and manage all student records.", "Go to students", "Students", "card_students", "linear-gradient(135deg, #38bdf8 0%, #7c3aed 100%)"),
-        ("Class Management", "Create classes and control which ones are active.", "Manage classes", "Class Management", "card_classes", "linear-gradient(135deg, #f97316 0%, #ef4444 100%)"),
-        ("Subjects", "Assign teachers and maintain subject lists.", "Open subjects", "Subjects", "card_subjects", "linear-gradient(135deg, #22c55e 0%, #14b8a6 100%)"),
-        ("Attendance", "Record attendance and keep daily attendance logs.", "Open attendance", "Attendance", "card_attendance", "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)"),
-        ("Assessments", "Create exams, tests, and evaluation criteria.", "Open assessments", "Assessments", "card_assessments", "linear-gradient(135deg, #facc15 0%, #f97316 100%)"),
-        ("Marks", "Track analysis and update student marks.", "Open marks", "Marks", "card_marks", "linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)"),
-        ("Analytics", "View performance charts and insights.", "Open analytics", "Analytics", "card_analytics", "linear-gradient(135deg, #10b981 0%, #0f766e 100%)"),
+        ("Teachers", "Manage teacher profiles and assignments.", "Manage teachers", "Teachers", "card_teachers", "linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)"),
+        ("Timetable", "Create and manage class schedules.", "View timetable", "Timetable", "card_timetable", "linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)"),
+        ("Homework", "Assign and track homework assignments.", "Manage homework", "Homework", "card_homework", "linear-gradient(135deg, #f97316 0%, #ea580c 100%)"),
+        ("Events", "Schedule school events and activities.", "Manage events", "Events", "card_events", "linear-gradient(135deg, #ec4899 0%, #db2777 100%)"),
+        ("Announcements", "Create notices and communications.", "View announcements", "Announcements", "card_announcements", "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)"),
+        ("Grade Book", "Comprehensive grade management system.", "Open grade book", "Grade Book", "card_grades", "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)"),
+        ("Reports", "Generate detailed reports and analytics.", "View reports", "Reports", "card_reports", "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)"),
         ("Smart Tasks", "Run automation routines for maintenance.", "Open smart tasks", "Smart Tasks", "card_smart_tasks", "linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)"),
-        ("Report Cards", "Generate student report cards instantly.", "Open reports", "Report Cards", "card_reports", "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)"),
     ]
 
     for i in range(0, len(card_data), 3):
@@ -421,6 +608,29 @@ def archive_old_attendance(days: int = 365) -> int:
     placeholders = ",".join("?" for _ in ids)
     run_query(f"DELETE FROM attendance WHERE id IN ({placeholders})", ids)
     return len(old_attendance)
+
+
+def clear_all_school_data() -> int:
+    tables = [
+        "attendance",
+        "marks",
+        "assessments",
+        "homework",
+        "timetable",
+        "events",
+        "announcements",
+        "teachers",
+        "students",
+        "subjects",
+        "classes",
+        "recycle_bin",
+    ]
+    deleted_rows = 0
+    for table in tables:
+        count_df = run_query(f"SELECT COUNT(*) as count FROM {table}", fetch=True)
+        deleted_rows += 0 if count_df is None or count_df.empty else int(count_df.iloc[0, 0])
+        run_query(f"DELETE FROM {table}")
+    return deleted_rows
 
 
 def run_smart_maintenance(class_filter: str) -> dict[str, int]:
@@ -951,6 +1161,16 @@ if st.sidebar.button("Logout"):
     st.session_state["user"] = None
     st.rerun()
 
+st.sidebar.markdown(
+    """
+    <div class="sidebar-card">
+        <h2>School Command Center</h2>
+        <p>Use the menu below to access attendance, grades, timetable, and classroom automation.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 class_filter = st.sidebar.selectbox("Filter by Class", get_classes())
 
 menu_items = [
@@ -958,10 +1178,17 @@ menu_items = [
     "Students",
     "Class Management",
     "Subjects",
+    "Teachers",
+    "Timetable",
     "Attendance",
     "Attendance Register",
     "Assessments",
     "Marks",
+    "Grade Book",
+    "Homework",
+    "Events",
+    "Announcements",
+    "Reports",
     "Analytics",
     "Smart Tasks",
     "Report Cards",
@@ -973,11 +1200,16 @@ if user["role"] == "admin":
     menu_items.append("Recycle Bin")
 if "sidebar_menu" not in st.session_state or st.session_state["sidebar_menu"] not in menu_items:
     st.session_state["sidebar_menu"] = "Dashboard"
+
+# Handle navigation from dashboard buttons
+if "navigate_to" in st.session_state and st.session_state["navigate_to"]:
+    st.session_state["sidebar_menu"] = st.session_state["navigate_to"]
+    st.session_state["navigate_to"] = None
+
 menu = st.sidebar.radio(
     "Menu",
     menu_items,
     index=menu_items.index(st.session_state["sidebar_menu"]),
-    key="sidebar_menu",
 )
 
 if menu == "Dashboard":
@@ -1838,12 +2070,749 @@ elif menu == "Smart Tasks":
             count = archive_old_attendance(365)
             st.success(f"Archived {count} attendance record(s) older than 1 year.")
 
+        with st.expander("Danger Zone: Reset All School Data", expanded=False):
+            st.warning("This will permanently delete all students, classes, teachers, schedules, homework, events, announcements, assessments, marks, attendance records, and recycle bin data. User accounts will not be deleted.")
+            confirm_reset = st.checkbox("I understand this action cannot be undone.")
+            if st.button("Reset All School Data", key="reset_all_data"):
+                if not confirm_reset:
+                    st.error("Please confirm the reset before continuing.")
+                else:
+                    clear_all_school_data()
+                    st.success("All school data has been reset. User accounts are preserved.")
+                    st.rerun()
+
     st.markdown("### 📌 Recommendations")
     st.markdown(
         "- Run the full automation suite weekly to keep records clean and up to date.\n"
         "- Use the analytics section to validate progress and student performance.\n"
         "- Archive aging attendance data only after verifying reports."
     )
+
+elif menu == "Teachers":
+    st.subheader("👨‍🏫 Teacher Management")
+
+    # Add Teacher Form
+    with st.form("teacher_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            teacher_name = st.text_input("Teacher Name")
+            email = st.text_input("Email")
+            phone = st.text_input("Phone")
+        with col2:
+            subject_specialization = st.text_input("Subject Specialization")
+            qualification = st.text_input("Qualification")
+            experience_years = st.number_input("Experience (Years)", min_value=0, max_value=50)
+
+        hire_date = st.date_input("Hire Date")
+        salary = st.number_input("Monthly Salary", min_value=0.0, step=1000.0)
+        address = st.text_area("Address")
+
+        add_teacher = st.form_submit_button("Add Teacher")
+
+    if add_teacher:
+        if not teacher_name or not email:
+            st.error("Teacher name and email are required.")
+        else:
+            try:
+                run_query(
+                    """
+                    INSERT INTO teachers (
+                        name, email, phone, subject_specialization, qualification,
+                        experience_years, hire_date, salary, address
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        teacher_name.strip(),
+                        email.strip(),
+                        phone.strip(),
+                        subject_specialization.strip(),
+                        qualification.strip(),
+                        experience_years,
+                        hire_date.isoformat(),
+                        salary,
+                        address.strip(),
+                    ),
+                )
+                st.success("Teacher added successfully.")
+            except Exception as exc:
+                st.error(f"Could not add teacher: {exc}")
+
+    # Display Teachers
+    teachers = run_query("SELECT * FROM teachers ORDER BY name", fetch=True)
+    if teachers is not None and not teachers.empty:
+        st.dataframe(with_index(teachers), use_container_width=True)
+
+        # Update Teacher
+        st.subheader("Update Teacher Information")
+        teacher_options = {f"{row['name']} ({row['email']})": int(row['id']) for _, row in teachers.iterrows()}
+        selected_teacher = st.selectbox("Select Teacher to Update", list(teacher_options.keys()))
+
+        if selected_teacher:
+            teacher_id = teacher_options[selected_teacher]
+            teacher_data = teachers[teachers['id'] == teacher_id].iloc[0]
+
+            with st.form("update_teacher_form"):
+                col1, col2 = st.columns(2)
+                with col1:
+                    u_name = st.text_input("Name", value=safe_text(teacher_data.get('name')))
+                    u_email = st.text_input("Email", value=safe_text(teacher_data.get('email')))
+                    u_phone = st.text_input("Phone", value=safe_text(teacher_data.get('phone')))
+                with col2:
+                    u_subject = st.text_input("Subject Specialization", value=safe_text(teacher_data.get('subject_specialization')))
+                    u_qualification = st.text_input("Qualification", value=safe_text(teacher_data.get('qualification')))
+                    u_experience = st.number_input("Experience (Years)", value=int(teacher_data.get('experience_years', 0)), min_value=0)
+
+                u_salary = st.number_input("Salary", value=float(teacher_data.get('salary', 0)), step=1000.0)
+                u_address = st.text_area("Address", value=safe_text(teacher_data.get('address')))
+
+                update_teacher = st.form_submit_button("Update Teacher")
+
+            if update_teacher:
+                try:
+                    run_query(
+                        """
+                        UPDATE teachers SET
+                            name=?, email=?, phone=?, subject_specialization=?,
+                            qualification=?, experience_years=?, salary=?, address=?
+                        WHERE id=?
+                        """,
+                        (
+                            u_name.strip(), u_email.strip(), u_phone.strip(),
+                            u_subject.strip(), u_qualification.strip(), u_experience,
+                            u_salary, u_address.strip(), teacher_id
+                        ),
+                    )
+                    st.success("Teacher updated successfully.")
+                except Exception as exc:
+                    st.error(f"Could not update teacher: {exc}")
+
+elif menu == "Timetable":
+    st.subheader("📅 Class Timetable")
+
+    # Days and periods configuration
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    periods = [f"Period {i}" for i in range(1, 9)]  # 8 periods per day
+
+    # Add Timetable Entry
+    with st.form("timetable_form"):
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            selected_class = st.selectbox("Class", get_active_classes_only())
+            selected_day = st.selectbox("Day", days)
+        with col2:
+            selected_period = st.selectbox("Period", periods)
+            subject_options = run_query("SELECT subject_name FROM subjects ORDER BY subject_name", fetch=True)
+            subject_list = subject_options['subject_name'].tolist() if subject_options is not None and 'subject_name' in subject_options.columns else ["No subjects available"]
+            selected_subject = st.selectbox("Subject", subject_list)
+        with col3:
+            teacher_options = run_query("SELECT name FROM teachers ORDER BY name", fetch=True)
+            teacher_list = teacher_options['name'].tolist() if teacher_options is not None and 'name' in teacher_options.columns else ["No teachers available"]
+            selected_teacher = st.selectbox("Teacher", teacher_list)
+            room = st.text_input("Room/Classroom")
+
+        if selected_subject == "No subjects available":
+            st.warning("No subjects are registered yet. Please add subjects in the Subjects menu first.")
+        if selected_teacher == "No teachers available":
+            st.warning("No teachers are registered yet. Please add teachers in the Teachers menu first.")
+
+        start_time = st.time_input("Start Time")
+        end_time = st.time_input("End Time")
+
+        add_timetable = st.form_submit_button("Add Timetable Entry")
+
+    if add_timetable:
+        if selected_subject == "No subjects available" or selected_teacher == "No teachers available":
+            st.error("Cannot add timetable entry until a subject and a teacher are registered.")
+        else:
+            try:
+                run_query(
+                    """
+                    INSERT INTO timetable (
+                        class_name, day_of_week, period, subject_name, teacher_name,
+                        room, start_time, end_time
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        selected_class, selected_day, selected_period, selected_subject,
+                        selected_teacher, room, start_time.strftime("%H:%M"), end_time.strftime("%H:%M")
+                    ),
+                )
+                st.success("Timetable entry added successfully.")
+            except Exception as exc:
+                st.error(f"Could not add timetable entry: {exc}")
+
+    # Display Timetable
+    st.subheader("Current Timetable")
+
+    # Filter by class
+    timetable_class_filter = st.selectbox("Filter by Class", ["All"] + get_active_classes_only(), key="timetable_filter")
+
+    if timetable_class_filter == "All":
+        timetable = run_query("SELECT * FROM timetable ORDER BY day_of_week, period", fetch=True)
+    else:
+        timetable = run_query(
+            "SELECT * FROM timetable WHERE class_name = ? ORDER BY day_of_week, period",
+            (timetable_class_filter,), fetch=True
+        )
+
+    if timetable is not None and not timetable.empty:
+        st.dataframe(with_index(timetable), use_container_width=True)
+    else:
+        st.info("No timetable entries found.")
+
+elif menu == "Homework":
+    st.subheader("📝 Homework Management")
+
+    # Add Homework Assignment
+    with st.form("homework_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            hw_class = st.selectbox("Class", get_active_classes_only())
+            subject_options = run_query("SELECT subject_name FROM subjects ORDER BY subject_name", fetch=True)
+            subject_list = subject_options['subject_name'].tolist() if subject_options is not None and 'subject_name' in subject_options.columns else ["No subjects available"]
+            hw_subject = st.selectbox("Subject", subject_list)
+        with col2:
+            assigned_date = st.date_input("Assigned Date")
+            due_date = st.date_input("Due Date")
+
+        title = st.text_input("Homework Title")
+        description = st.text_area("Description")
+        max_marks = st.number_input("Maximum Marks", min_value=0, max_value=100)
+
+        teacher_options = run_query("SELECT name FROM teachers ORDER BY name", fetch=True)
+        teacher_list = teacher_options['name'].tolist() if teacher_options is not None and 'name' in teacher_options.columns else ["No teachers available"]
+        assigned_by = st.selectbox("Assigned By", teacher_list)
+
+        if hw_subject == "No subjects available":
+            st.warning("No subjects are registered yet. Please add subjects in the Subjects menu first.")
+        if assigned_by == "No teachers available":
+            st.warning("No teachers are registered yet. Please add teachers in the Teachers menu first.")
+
+        add_homework = st.form_submit_button("Assign Homework")
+
+    if add_homework:
+        if hw_subject == "No subjects available" or assigned_by == "No teachers available":
+            st.error("Cannot assign homework until subjects and teachers are registered.")
+        else:
+            try:
+                run_query(
+                    """
+                    INSERT INTO homework (
+                        class_name, subject_name, title, description, assigned_date,
+                        due_date, max_marks, assigned_by
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        hw_class, hw_subject, title.strip(), description.strip(),
+                        assigned_date.isoformat(), due_date.isoformat(), max_marks, assigned_by
+                    ),
+                )
+                st.success("Homework assigned successfully.")
+            except Exception as exc:
+                st.error(f"Could not assign homework: {exc}")
+
+    # Display Homework
+    homework_class_filter = st.selectbox("Filter by Class", ["All"] + get_active_classes_only(), key="homework_filter")
+
+    if homework_class_filter == "All":
+        homework = run_query("SELECT * FROM homework ORDER BY due_date", fetch=True)
+    else:
+        homework = run_query(
+            "SELECT * FROM homework WHERE class_name = ? ORDER BY due_date",
+            (homework_class_filter,), fetch=True
+        )
+
+    if homework is not None and not homework.empty:
+        st.dataframe(with_index(homework), use_container_width=True)
+
+        # Mark Homework as Completed
+        st.subheader("Mark Homework as Completed")
+        pending_homework = homework[homework['due_date'] >= date.today().isoformat()]
+        if not pending_homework.empty:
+            hw_options = {f"{row['title']} - {row['class_name']} ({row['due_date']})": int(row['id'])
+                         for _, row in pending_homework.iterrows()}
+            selected_hw = st.selectbox("Select Homework to Complete", list(hw_options.keys()))
+
+            if st.button("Mark as Completed"):
+                hw_id = hw_options[selected_hw]
+                run_query("UPDATE homework SET status = 'completed' WHERE id = ?", (hw_id,))
+                st.success("Homework marked as completed.")
+        else:
+            st.info("No pending homework assignments.")
+    else:
+        st.info("No homework assignments found.")
+
+elif menu == "Events":
+    st.subheader("🎉 School Events Management")
+
+    # Add Event
+    with st.form("event_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            event_title = st.text_input("Event Title")
+            event_type = st.selectbox("Event Type", ["Academic", "Sports", "Cultural", "Holiday", "Meeting", "Other"])
+            start_date = st.date_input("Start Date")
+        with col2:
+            organizer = st.text_input("Organizer")
+            venue = st.text_input("Venue")
+            end_date = st.date_input("End Date")
+
+        description = st.text_area("Description")
+        target_audience = st.multiselect("Target Audience", ["All Students", "Teachers", "Parents", "Staff", "Specific Classes"])
+
+        add_event = st.form_submit_button("Add Event")
+
+    if add_event:
+        try:
+            run_query(
+                """
+                INSERT INTO events (
+                    title, event_type, start_date, end_date, description,
+                    organizer, venue, target_audience
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    event_title.strip(), event_type, start_date.isoformat(),
+                    end_date.isoformat(), description.strip(), organizer.strip(),
+                    venue.strip(), ",".join(target_audience)
+                ),
+            )
+            st.success("Event added successfully.")
+        except Exception as exc:
+            st.error(f"Could not add event: {exc}")
+
+    # Display Events
+    events_filter = st.selectbox("Filter Events", ["All", "Upcoming", "Past", "This Month"], key="events_filter")
+
+    today = date.today().isoformat()
+    current_month = date.today().strftime("%Y-%m")
+
+    if events_filter == "All":
+        events = run_query("SELECT * FROM events ORDER BY start_date DESC", fetch=True)
+    elif events_filter == "Upcoming":
+        events = run_query("SELECT * FROM events WHERE start_date >= ? ORDER BY start_date", (today,), fetch=True)
+    elif events_filter == "Past":
+        events = run_query("SELECT * FROM events WHERE end_date < ? ORDER BY start_date DESC", (today,), fetch=True)
+    else:  # This Month
+        events = run_query("SELECT * FROM events WHERE strftime('%Y-%m', start_date) = ? ORDER BY start_date", (current_month,), fetch=True)
+
+    if events is not None and not events.empty:
+        st.dataframe(with_index(events), use_container_width=True)
+    else:
+        st.info("No events found for the selected filter.")
+
+elif menu == "Announcements":
+    st.subheader("📢 Announcements & Notices")
+
+    # Add Announcement
+    with st.form("announcement_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            title = st.text_input("Announcement Title")
+            priority = st.selectbox("Priority", ["Low", "Medium", "High", "Urgent"])
+            announcement_type = st.selectbox("Type", ["General", "Academic", "Administrative", "Event", "Holiday"])
+        with col2:
+            target_audience = st.multiselect("Target Audience", ["All", "Students", "Teachers", "Parents", "Staff"])
+            expiry_date = st.date_input("Expiry Date")
+
+        content = st.text_area("Announcement Content")
+        posted_by = st.text_input("Posted By")
+
+        add_announcement = st.form_submit_button("Post Announcement")
+
+    if add_announcement:
+        try:
+            run_query(
+                """
+                INSERT INTO announcements (
+                    title, content, priority, announcement_type, target_audience,
+                    posted_by, expiry_date, posted_date
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    title.strip(), content.strip(), priority, announcement_type,
+                    ",".join(target_audience), posted_by.strip(),
+                    expiry_date.isoformat(), date.today().isoformat()
+                ),
+            )
+            st.success("Announcement posted successfully.")
+        except Exception as exc:
+            st.error(f"Could not post announcement: {exc}")
+
+    # Display Announcements
+    announcements = run_query(
+        "SELECT * FROM announcements WHERE expiry_date >= ? ORDER BY posted_date DESC, priority DESC",
+        (date.today().isoformat(),), fetch=True
+    )
+
+    if announcements is not None and not announcements.empty:
+        for _, announcement in announcements.iterrows():
+            priority_color = {
+                "Low": "#22c55e",
+                "Medium": "#f59e0b",
+                "High": "#f97316",
+                "Urgent": "#ef4444"
+            }.get(announcement['priority'], "#6b7280")
+
+            st.markdown(
+                f"""
+                <div style="border-left: 4px solid {priority_color}; padding: 15px; margin: 10px 0; background: rgba(255,255,255,0.9); border-radius: 8px;">
+                    <h4 style="margin: 0; color: {priority_color};">{announcement['title']} <small>({announcement['priority']})</small></h4>
+                    <p style="margin: 5px 0; color: #666;"><strong>Type:</strong> {announcement['announcement_type']} | <strong>Posted:</strong> {announcement['posted_date']} | <strong>By:</strong> {announcement['posted_by']}</p>
+                    <p style="margin: 10px 0;">{announcement['content']}</p>
+                    <p style="margin: 5px 0; font-size: 0.9em; color: #666;"><strong>Target:</strong> {announcement['target_audience']} | <strong>Expires:</strong> {announcement['expiry_date']}</p>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+    else:
+        st.info("No active announcements.")
+
+elif menu == "Grade Book":
+    st.subheader("📊 Grade Book")
+
+    # Grade Book Filters
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        gb_class = st.selectbox("Select Class", ["All"] + get_active_classes_only(), key="gb_class")
+    with col2:
+        gb_subject = st.selectbox("Select Subject", ["All"] + run_query("SELECT subject_name FROM subjects ORDER BY subject_name", fetch=True)['subject_name'].tolist(), key="gb_subject")
+    with col3:
+        gb_assessment_type = st.selectbox("Assessment Type", ["All", "Quiz", "Test", "Exam", "Assignment", "Project"], key="gb_type")
+
+    # Build query based on filters
+    query = """
+        SELECT
+            s.roll_no, s.name, s.class_name, sub.subject_name,
+            a.title, a.assessment_type, a.max_marks, m.obtained_marks,
+            ROUND((m.obtained_marks * 100.0 / a.max_marks), 2) as percentage,
+            CASE
+                WHEN (m.obtained_marks * 100.0 / a.max_marks) >= 90 THEN 'A+'
+                WHEN (m.obtained_marks * 100.0 / a.max_marks) >= 80 THEN 'A'
+                WHEN (m.obtained_marks * 100.0 / a.max_marks) >= 70 THEN 'B+'
+                WHEN (m.obtained_marks * 100.0 / a.max_marks) >= 60 THEN 'B'
+                WHEN (m.obtained_marks * 100.0 / a.max_marks) >= 50 THEN 'C'
+                ELSE 'F'
+            END as grade
+        FROM marks m
+        JOIN students s ON s.id = m.student_id
+        JOIN assessments a ON a.id = m.assessment_id
+        JOIN subjects sub ON sub.id = a.subject_id
+    """
+
+    params = []
+    conditions = []
+
+    if gb_class != "All":
+        conditions.append("s.class_name = ?")
+        params.append(gb_class)
+
+    if gb_subject != "All":
+        conditions.append("sub.subject_name = ?")
+        params.append(gb_subject)
+
+    if gb_assessment_type != "All":
+        conditions.append("a.assessment_type = ?")
+        params.append(gb_assessment_type)
+
+    if conditions:
+        query += " WHERE " + " AND ".join(conditions)
+
+    query += " ORDER BY s.class_name, s.roll_no, sub.subject_name, a.date"
+
+    grade_book = run_query(query, tuple(params), fetch=True)
+
+    if grade_book is not None and not grade_book.empty:
+        st.dataframe(with_index(grade_book), use_container_width=True)
+
+        # Grade Summary
+        st.subheader("Grade Summary")
+        summary = grade_book.groupby('grade').size().reset_index(name='count')
+        summary['percentage'] = (summary['count'] / summary['count'].sum() * 100).round(2)
+
+        col1, col2 = st.columns(2)
+        with col1:
+            st.bar_chart(summary.set_index('grade')['count'])
+
+        with col2:
+            st.dataframe(summary, use_container_width=True)
+    else:
+        st.info("No grade book data found for the selected filters.")
+
+elif menu == "Reports":
+    st.subheader("📋 Advanced Reports")
+
+    report_type = st.selectbox("Report Type", [
+        "Student Performance Report",
+        "Class Performance Report",
+        "Subject Analysis Report",
+        "Attendance Report",
+        "Teacher Workload Report",
+        "Homework Completion Report"
+    ])
+
+    if report_type == "Student Performance Report":
+        student_id = st.selectbox("Select Student",
+            {f"{row['roll_no']} - {row['name']} ({row['class_name']})": int(row['id'])
+             for _, row in run_query("SELECT id, roll_no, name, class_name FROM students ORDER BY class_name, roll_no", fetch=True).iterrows()})
+
+        if st.button("Generate Student Report"):
+            # Generate comprehensive student report
+            student_data = run_query("SELECT * FROM students WHERE id = ?", (student_id,), fetch=True)
+            attendance = run_query("""
+                SELECT COUNT(*) as total_days,
+                       SUM(CASE WHEN status = 'P' THEN 1 ELSE 0 END) as present_days
+                FROM attendance WHERE student_id = ?
+            """, (student_id,), fetch=True)
+
+            marks = run_query("""
+                SELECT sub.subject_name, a.title, a.assessment_type, a.max_marks, m.obtained_marks
+                FROM marks m
+                JOIN assessments a ON a.id = m.assessment_id
+                JOIN subjects sub ON sub.id = a.subject_id
+                WHERE m.student_id = ?
+                ORDER BY sub.subject_name
+            """, (student_id,), fetch=True)
+
+            if student_data is not None and not student_data.empty:
+                student = student_data.iloc[0]
+
+                st.subheader(f"Performance Report: {student['name']}")
+
+                # Basic Info
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Roll Number", student['roll_no'])
+                col2.metric("Class", student['class_name'])
+                col3.metric("Section", student.get('section', 'N/A'))
+
+                # Attendance
+                if attendance is not None and not attendance.empty:
+                    att = attendance.iloc[0]
+                    total_days = att['total_days'] or 0
+                    present_days = att['present_days'] or 0
+                    attendance_pct = (present_days / total_days * 100) if total_days > 0 else 0
+
+                    st.subheader("Attendance Summary")
+                    col1, col2, col3 = st.columns(3)
+                    col1.metric("Total Days", total_days)
+                    col2.metric("Present Days", present_days)
+                    col3.metric("Attendance %", f"{attendance_pct:.1f}%")
+
+                # Academic Performance
+                if marks is not None and not marks.empty:
+                    st.subheader("Academic Performance")
+
+                    # Subject-wise analysis
+                    subject_performance = marks.groupby('subject_name').agg({
+                        'obtained_marks': 'sum',
+                        'max_marks': 'sum'
+                    }).reset_index()
+                    subject_performance['percentage'] = (subject_performance['obtained_marks'] / subject_performance['max_marks'] * 100).round(2)
+
+                    st.dataframe(subject_performance, use_container_width=True)
+
+                    # Overall performance
+                    total_obtained = marks['obtained_marks'].sum()
+                    total_max = marks['max_marks'].sum()
+                    overall_pct = (total_obtained / total_max * 100) if total_max > 0 else 0
+
+                    st.subheader("Overall Performance")
+                    col1, col2, col3 = st.columns(3)
+                    col1.metric("Total Marks Obtained", f"{total_obtained:.1f}")
+                    col2.metric("Total Marks Possible", f"{total_max:.1f}")
+                    col3.metric("Overall Percentage", f"{overall_pct:.1f}%")
+
+    elif report_type == "Class Performance Report":
+        class_name = st.selectbox("Select Class", get_active_classes_only())
+
+        if st.button("Generate Class Report"):
+            # Class-wide performance analysis
+            class_students = run_query("SELECT id, roll_no, name FROM students WHERE class_name = ? ORDER BY roll_no", (class_name,), fetch=True)
+
+            if class_students is not None and not class_students.empty:
+                st.subheader(f"Class Performance Report: {class_name}")
+
+                # Individual student performance
+                student_performance = []
+                for _, student in class_students.iterrows():
+                    marks = run_query("""
+                        SELECT SUM(m.obtained_marks) as obtained, SUM(a.max_marks) as max_marks
+                        FROM marks m
+                        JOIN assessments a ON a.id = m.assessment_id
+                        WHERE m.student_id = ?
+                    """, (int(student['id']),), fetch=True)
+
+                    attendance = run_query("""
+                        SELECT COUNT(*) as total, SUM(CASE WHEN status = 'P' THEN 1 ELSE 0 END) as present
+                        FROM attendance WHERE student_id = ?
+                    """, (int(student['id']),), fetch=True)
+
+                    obtained = marks.iloc[0]['obtained'] if marks is not None and not marks.empty else 0
+                    max_marks = marks.iloc[0]['max_marks'] if marks is not None and not marks.empty else 0
+                    attendance_pct = 0
+                    if attendance is not None and not attendance.empty:
+                        total = attendance.iloc[0]['total'] or 0
+                        present = attendance.iloc[0]['present'] or 0
+                        attendance_pct = (present / total * 100) if total > 0 else 0
+
+                    percentage = (obtained / max_marks * 100) if max_marks > 0 else 0
+
+                    student_performance.append({
+                        'Roll No': student['roll_no'],
+                        'Name': student['name'],
+                        'Marks Obtained': obtained,
+                        'Max Marks': max_marks,
+                        'Percentage': round(percentage, 2),
+                        'Attendance %': round(attendance_pct, 2)
+                    })
+
+                df_performance = pd.DataFrame(student_performance)
+                st.dataframe(df_performance, use_container_width=True)
+
+                # Class statistics
+                st.subheader("Class Statistics")
+                col1, col2, col3, col4 = st.columns(4)
+                col1.metric("Total Students", len(df_performance))
+                col2.metric("Avg Percentage", f"{df_performance['Percentage'].mean():.1f}%")
+                col3.metric("Avg Attendance", f"{df_performance['Attendance %'].mean():.1f}%")
+                col4.metric("Pass Rate", f"{(df_performance['Percentage'] >= 50).sum() / len(df_performance) * 100:.1f}%")
+
+    elif report_type == "Subject Analysis Report":
+        subject_name = st.selectbox("Select Subject",
+            run_query("SELECT subject_name FROM subjects ORDER BY subject_name", fetch=True)['subject_name'].tolist())
+
+        if st.button("Generate Subject Report"):
+            subject_analysis = run_query("""
+                SELECT
+                    s.class_name,
+                    COUNT(DISTINCT m.student_id) as students_attempted,
+                    AVG(m.obtained_marks) as avg_marks,
+                    AVG(a.max_marks) as avg_max_marks,
+                    AVG(m.obtained_marks/a.max_marks * 100) as avg_percentage,
+                    COUNT(*) as total_assessments
+                FROM marks m
+                JOIN assessments a ON a.id = m.assessment_id
+                JOIN subjects sub ON sub.id = a.subject_id
+                JOIN students s ON s.id = m.student_id
+                WHERE sub.subject_name = ?
+                GROUP BY s.class_name
+                ORDER BY s.class_name
+            """, (subject_name,), fetch=True)
+
+            if subject_analysis is not None and not subject_analysis.empty:
+                st.subheader(f"Subject Analysis: {subject_name}")
+                st.dataframe(subject_analysis, use_container_width=True)
+
+                # Visualization
+                fig = px.bar(subject_analysis, x='class_name', y='avg_percentage',
+                           title=f'Average Performance in {subject_name} by Class')
+                st.plotly_chart(fig, use_container_width=True)
+
+    elif report_type == "Attendance Report":
+        attendance_class = st.selectbox("Select Class", ["All"] + get_active_classes_only())
+        start_date = st.date_input("Start Date")
+        end_date = st.date_input("End Date")
+
+        if st.button("Generate Attendance Report"):
+            if attendance_class == "All":
+                attendance_data = run_query("""
+                    SELECT
+                        s.roll_no, s.name, s.class_name,
+                        COUNT(*) as total_days,
+                        SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END) as present_days,
+                        ROUND(SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) as attendance_percentage
+                    FROM attendance a
+                    JOIN students s ON s.id = a.student_id
+                    WHERE a.date BETWEEN ? AND ?
+                    GROUP BY s.id, s.roll_no, s.name, s.class_name
+                    ORDER BY s.class_name, s.roll_no
+                """, (start_date.isoformat(), end_date.isoformat()), fetch=True)
+            else:
+                attendance_data = run_query("""
+                    SELECT
+                        s.roll_no, s.name, s.class_name,
+                        COUNT(*) as total_days,
+                        SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END) as present_days,
+                        ROUND(SUM(CASE WHEN a.status = 'P' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) as attendance_percentage
+                    FROM attendance a
+                    JOIN students s ON s.id = a.student_id
+                    WHERE s.class_name = ? AND a.date BETWEEN ? AND ?
+                    GROUP BY s.id, s.roll_no, s.name, s.class_name
+                    ORDER BY s.roll_no
+                """, (attendance_class, start_date.isoformat(), end_date.isoformat()), fetch=True)
+
+            if attendance_data is not None and not attendance_data.empty:
+                st.subheader(f"Attendance Report ({start_date} to {end_date})")
+                st.dataframe(attendance_data, use_container_width=True)
+
+                # Summary statistics
+                avg_attendance = attendance_data['attendance_percentage'].mean()
+                below_75 = (attendance_data['attendance_percentage'] < 75).sum()
+
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Average Attendance", f"{avg_attendance:.1f}%")
+                col2.metric("Students Below 75%", below_75)
+                col3.metric("Total Students", len(attendance_data))
+
+    elif report_type == "Teacher Workload Report":
+        if st.button("Generate Teacher Workload Report"):
+            teacher_workload = run_query("""
+                SELECT
+                    t.name as teacher_name,
+                    t.subject_specialization,
+                    COUNT(DISTINCT sub.id) as subjects_teaching,
+                    COUNT(DISTINCT tt.id) as timetable_entries,
+                    COUNT(DISTINCT h.id) as homework_assigned
+                FROM teachers t
+                LEFT JOIN subjects sub ON sub.teacher_name = t.name
+                LEFT JOIN timetable tt ON tt.teacher_name = t.name
+                LEFT JOIN homework h ON h.assigned_by = t.name
+                GROUP BY t.id, t.name, t.subject_specialization
+                ORDER BY timetable_entries DESC
+            """, fetch=True)
+
+            if teacher_workload is not None and not teacher_workload.empty:
+                st.subheader("Teacher Workload Analysis")
+                st.dataframe(teacher_workload, use_container_width=True)
+
+                # Visualization
+                fig = px.bar(teacher_workload, x='teacher_name', y='timetable_entries',
+                           title='Teacher Workload by Timetable Entries')
+                st.plotly_chart(fig, use_container_width=True)
+
+    elif report_type == "Homework Completion Report":
+        hw_class = st.selectbox("Select Class", get_active_classes_only())
+
+        if st.button("Generate Homework Report"):
+            homework_status = run_query("""
+                SELECT
+                    h.title,
+                    h.subject_name,
+                    h.assigned_date,
+                    h.due_date,
+                    h.assigned_by,
+                    CASE WHEN h.status = 'completed' THEN 'Completed' ELSE 'Pending' END as status,
+                    COUNT(*) as total_assignments
+                FROM homework h
+                WHERE h.class_name = ?
+                GROUP BY h.id, h.title, h.subject_name, h.assigned_date, h.due_date, h.assigned_by, h.status
+                ORDER BY h.due_date DESC
+            """, (hw_class,), fetch=True)
+
+            if homework_status is not None and not homework_status.empty:
+                st.subheader(f"Homework Status Report: {hw_class}")
+                st.dataframe(homework_status, use_container_width=True)
+
+                # Completion statistics
+                completed = homework_status[homework_status['status'] == 'Completed'].shape[0]
+                total = homework_status.shape[0]
+                completion_rate = (completed / total * 100) if total > 0 else 0
+
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Total Assignments", total)
+                col2.metric("Completed", completed)
+                col3.metric("Completion Rate", f"{completion_rate:.1f}%")
+
 
 elif menu == "About":
     st.subheader("📚 About Class Management System")
