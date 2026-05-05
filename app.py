@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import hashlib
 import json
 from io import BytesIO
@@ -12,7 +12,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from database import get_connection, init_db
 
 
-st.set_page_config(page_title="Class Management System", layout="wide")
+st.set_page_config(page_title="Class Management System", page_icon="🎓", layout="wide")
 init_db()
 
 
@@ -173,6 +173,276 @@ def status_color(value: str) -> str:
     if value == "L":
         return "background-color: #fff4bf; color: #7a5a00; font-weight: 700;"
     return ""
+
+
+def inject_custom_css() -> None:
+    st.markdown(
+        """
+        <style>
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #0f172a 0%, #1d4ed8 100%);
+            color: white;
+        }
+        .css-1d391kg {
+            color: #0f172a;
+        }
+        .stButton>button, .stDownloadButton>button {
+            border-radius: 12px;
+            font-weight: 700;
+            padding: 0.8rem 1.2rem;
+            border: none;
+        }
+        .stButton>button:hover, .stDownloadButton>button:hover {
+            opacity: 0.92;
+        }
+        .stButton>button {
+            background: linear-gradient(135deg, #3b82f6 0%, #22c55e 100%);
+            color: white;
+        }
+        .stDownloadButton>button {
+            background: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+            color: white;
+        }
+        .hero-banner {
+            border-radius: 24px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+            color: white;
+            box-shadow: 0 24px 68px rgba(15, 23, 42, 0.16);
+        }
+        .hero-banner h1 {
+            margin: 0 0 0.35rem 0;
+            font-size: 2.4rem;
+            letter-spacing: -0.04em;
+        }
+        .hero-banner p {
+            margin: 0;
+            opacity: 0.95;
+            font-size: 1.05rem;
+        }
+        .task-card {
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .task-card h4 {
+            margin-top: 0;
+        }
+        .dashboard-card {
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 18px;
+            min-height: 170px;
+            color: white;
+            box-shadow: 0 20px 52px rgba(15, 23, 42, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+        .dashboard-card h3 {
+            margin: 0 0 0.65rem 0;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+        .dashboard-card p {
+            margin: 0;
+            line-height: 1.6;
+            opacity: 0.92;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_app_header() -> None:
+    st.markdown(
+        """
+        <div class="hero-banner">
+          <h1>Class Management System</h1>
+          <p>Automate classroom workflows, manage attendance, grades, and reports from a modern, colorful dashboard.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_page_card(title: str, description: str, cta_label: str, destination: str, key: str, color: str) -> None:
+    st.markdown(
+        f"""
+        <div class="dashboard-card" style="background: {color};">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button(cta_label, key=key):
+        st.session_state["sidebar_menu"] = destination
+        st.rerun()
+
+
+def render_dashboard(class_filter: str) -> None:
+    st.subheader("🎨 Dashboard Home")
+
+    # Class filter for dashboard
+    dashboard_class_filter = st.selectbox(
+        "Filter Dashboard by Class",
+        get_classes(),
+        index=get_classes().index(class_filter) if class_filter in get_classes() else 0,
+        key="dashboard_class_filter"
+    )
+
+    st.markdown(
+        f"""
+        <div class="task-card">
+          <h4>Welcome to your automated classroom control center.</h4>
+          <p>Currently viewing data for: <strong>{dashboard_class_filter}</strong> | Quickly navigate to any module and keep your school data fresh with one-click maintenance routines.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    metrics = get_dashboard_metrics(dashboard_class_filter)
+    c1, c2, c3, c4, c5 = st.columns([1, 1, 1, 1, 1])
+    c1.metric("Students", metrics["total_students"], delta=None)
+    c2.metric("Active Classes", metrics["active_classes"], delta=None)
+    c3.metric("Attendance Records", metrics["attendance_records"], delta=None)
+    c4.metric("Assessments", metrics["assessments"], delta=None)
+    c5.metric("Missing Codes", metrics["missing_codes"], delta=None)
+
+    # Quick Actions Section
+    st.markdown("### ⚡ Quick Actions")
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        if st.button("📊 Generate Report", key="quick_report"):
+            st.session_state["sidebar_menu"] = "Report Cards"
+            st.rerun()
+
+    with col2:
+        if st.button("📝 Mark Attendance", key="quick_attendance"):
+            st.session_state["sidebar_menu"] = "Attendance"
+            st.rerun()
+
+    with col3:
+        if st.button("📈 View Analytics", key="quick_analytics"):
+            st.session_state["sidebar_menu"] = "Analytics"
+            st.rerun()
+
+    with col4:
+        if st.button("🔧 Run Maintenance", key="quick_maintenance"):
+            st.session_state["sidebar_menu"] = "Smart Tasks"
+            st.rerun()
+
+    # Module Cards
+    st.markdown("### 🏗️ Module Access")
+    card_data = [
+        ("Students", "Add, edit, and manage all student records.", "Go to students", "Students", "card_students", "linear-gradient(135deg, #38bdf8 0%, #7c3aed 100%)"),
+        ("Class Management", "Create classes and control which ones are active.", "Manage classes", "Class Management", "card_classes", "linear-gradient(135deg, #f97316 0%, #ef4444 100%)"),
+        ("Subjects", "Assign teachers and maintain subject lists.", "Open subjects", "Subjects", "card_subjects", "linear-gradient(135deg, #22c55e 0%, #14b8a6 100%)"),
+        ("Attendance", "Record attendance and keep daily attendance logs.", "Open attendance", "Attendance", "card_attendance", "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)"),
+        ("Assessments", "Create exams, tests, and evaluation criteria.", "Open assessments", "Assessments", "card_assessments", "linear-gradient(135deg, #facc15 0%, #f97316 100%)"),
+        ("Marks", "Track analysis and update student marks.", "Open marks", "Marks", "card_marks", "linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)"),
+        ("Analytics", "View performance charts and insights.", "Open analytics", "Analytics", "card_analytics", "linear-gradient(135deg, #10b981 0%, #0f766e 100%)"),
+        ("Smart Tasks", "Run automation routines for maintenance.", "Open smart tasks", "Smart Tasks", "card_smart_tasks", "linear-gradient(135deg, #fb7185 0%, #f43f5e 100%)"),
+        ("Report Cards", "Generate student report cards instantly.", "Open reports", "Report Cards", "card_reports", "linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)"),
+    ]
+
+    for i in range(0, len(card_data), 3):
+        cols = st.columns(3)
+        for col, data in zip(cols, card_data[i : i + 3]):
+            with col:
+                render_page_card(*data)
+
+
+def get_scalar_value(query: str, params: tuple = ()) -> int:
+    df = run_query(query, params, fetch=True)
+    if df is None or df.empty:
+        return 0
+    return int(df.iloc[0, 0])
+
+
+def get_dashboard_metrics(class_filter: str) -> dict[str, int]:
+    student_filter = ""
+    student_params: tuple[str, ...] = ()
+    if class_filter != "All":
+        student_filter = " WHERE class_name = ?"
+        student_params = (class_filter,)
+
+    missing_code_query = "SELECT COUNT(*) FROM students WHERE (student_code IS NULL OR student_code = '')"
+    missing_code_params: tuple[str, ...] = ()
+    if class_filter != "All":
+        missing_code_query += " AND class_name = ?"
+        missing_code_params = (class_filter,)
+
+    return {
+        "total_students": get_scalar_value(f"SELECT COUNT(*) FROM students{student_filter}", student_params),
+        "active_classes": get_scalar_value("SELECT COUNT(*) FROM classes WHERE is_active = 1", ()),
+        "attendance_records": get_scalar_value("SELECT COUNT(*) FROM attendance", ()),
+        "assessments": get_scalar_value("SELECT COUNT(*) FROM assessments", ()),
+        "missing_codes": get_scalar_value(missing_code_query, missing_code_params),
+    }
+
+
+def auto_deactivate_empty_classes() -> int:
+    empty_classes = run_query(
+        """
+        SELECT c.id
+        FROM classes c
+        LEFT JOIN students s ON c.class_name = s.class_name
+        WHERE c.is_active = 1
+        GROUP BY c.id
+        HAVING COUNT(s.id) = 0
+        """,
+        fetch=True,
+    )
+    if empty_classes is None or empty_classes.empty:
+        return 0
+    for _, row in empty_classes.iterrows():
+        run_query("UPDATE classes SET is_active = 0 WHERE id = ?", (int(row["id"]),))
+    return len(empty_classes)
+
+
+def archive_old_attendance(days: int = 365) -> int:
+    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    old_attendance = run_query(
+        "SELECT id, student_id, date, status FROM attendance WHERE date < ?",
+        (cutoff,),
+        fetch=True,
+    )
+    if old_attendance is None or old_attendance.empty:
+        return 0
+    archive_records("attendance", old_attendance)
+    ids = tuple(int(v) for v in old_attendance["id"].tolist())
+    placeholders = ",".join("?" for _ in ids)
+    run_query(f"DELETE FROM attendance WHERE id IN ({placeholders})", ids)
+    return len(old_attendance)
+
+
+def run_smart_maintenance(class_filter: str) -> dict[str, int]:
+    return {
+        "updated_codes": backfill_student_codes(),
+        "deactivated_classes": auto_deactivate_empty_classes(),
+        "archived_attendance": archive_old_attendance(365),
+        **get_dashboard_metrics(class_filter),
+    }
+
+
+def backfill_student_codes() -> int:
+    df = run_query(
+        "SELECT id, class_name, section, roll_no FROM students WHERE student_code IS NULL OR student_code = ''",
+        fetch=True,
+    )
+    if df is None or df.empty:
+        return 0
+    for _, row in df.iterrows():
+        code = build_student_code(row["class_name"], row["section"] or "-", row["roll_no"])
+        run_query("UPDATE students SET student_code = ? WHERE id = ?", (code, int(row["id"])))
+    return len(df)
 
 
 backfill_student_codes()
@@ -650,6 +920,7 @@ def build_report_card_html(student_row: pd.Series) -> str:
 
 
 st.title("Class Management System")
+inject_custom_css()
 if "user" not in st.session_state:
     st.session_state["user"] = None
 
@@ -674,6 +945,7 @@ if user is None:
     st.error("Session expired. Please log in again.")
     st.stop()
 
+render_app_header()
 st.sidebar.success(f"Logged in as {user['username']} ({user['role']})")
 if st.sidebar.button("Logout"):
     st.session_state["user"] = None
@@ -682,6 +954,7 @@ if st.sidebar.button("Logout"):
 class_filter = st.sidebar.selectbox("Filter by Class", get_classes())
 
 menu_items = [
+    "Dashboard",
     "Students",
     "Class Management",
     "Subjects",
@@ -690,15 +963,26 @@ menu_items = [
     "Assessments",
     "Marks",
     "Analytics",
+    "Smart Tasks",
     "Report Cards",
     "Export Excel",
+    "About",
 ]
 if user["role"] == "admin":
     menu_items.append("Users")
     menu_items.append("Recycle Bin")
-menu = st.sidebar.radio("Menu", menu_items)
+if "sidebar_menu" not in st.session_state or st.session_state["sidebar_menu"] not in menu_items:
+    st.session_state["sidebar_menu"] = "Dashboard"
+menu = st.sidebar.radio(
+    "Menu",
+    menu_items,
+    index=menu_items.index(st.session_state["sidebar_menu"]),
+    key="sidebar_menu",
+)
 
-if menu == "Students":
+if menu == "Dashboard":
+    render_dashboard(class_filter)
+elif menu == "Students":
     st.subheader("Add Student")
     active_classes = get_active_classes_only()
     if not active_classes:
@@ -1511,3 +1795,181 @@ elif menu == "Recycle Bin" and user["role"] == "admin":
             run_query("DELETE FROM recycle_bin")
             st.success("Recycle Bin cleared.")
             st.rerun()
+
+elif menu == "Smart Tasks":
+    render_app_header()
+    st.subheader("🚀 Smart Automation Hub")
+    st.markdown(
+        """
+        <div class="task-card">
+          <h4>Smart routines that keep your classroom running smoothly.</h4>
+          <p>Backfill missing student codes, clean up empty classes, archive old attendance data, and view quick performance metrics in one place.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    task_metrics = get_dashboard_metrics(class_filter)
+    c1, c2, c3, c4, c5 = st.columns([1, 1, 1, 1, 1])
+    c1.metric("Students", task_metrics["total_students"], delta=None)
+    c2.metric("Active Classes", task_metrics["active_classes"], delta=None)
+    c3.metric("Attendance Records", task_metrics["attendance_records"], delta=None)
+    c4.metric("Assessments", task_metrics["assessments"], delta=None)
+    c5.metric("Missing Codes", task_metrics["missing_codes"], delta=None)
+
+    with st.expander("Routine Task Actions", expanded=True):
+        if st.button("Run Full Automation Suite"):
+            with st.spinner("Running routine maintenance..."):
+                results = run_smart_maintenance(class_filter)
+            st.success("Routine tasks completed successfully.")
+            st.info(
+                f"Updated {results['updated_codes']} student code(s), deactivated {results['deactivated_classes']} empty class(es), archived {results['archived_attendance']} old attendance record(s)."
+            )
+
+        if st.button("Backfill Missing Student Codes"):
+            count = backfill_student_codes()
+            st.success(f"Updated {count} student code(s).")
+
+        if st.button("Deactivate Empty Classes"):
+            count = auto_deactivate_empty_classes()
+            st.success(f"Deactivated {count} empty class(es).")
+
+        if st.button("Archive Attendance Older Than 1 Year"):
+            count = archive_old_attendance(365)
+            st.success(f"Archived {count} attendance record(s) older than 1 year.")
+
+    st.markdown("### 📌 Recommendations")
+    st.markdown(
+        "- Run the full automation suite weekly to keep records clean and up to date.\n"
+        "- Use the analytics section to validate progress and student performance.\n"
+        "- Archive aging attendance data only after verifying reports."
+    )
+
+elif menu == "About":
+    st.subheader("📚 About Class Management System")
+
+    # Project Overview
+    st.markdown("""
+    ### 🎯 **Project Overview**
+    The **Class Management System** is a comprehensive web application designed to streamline educational administration tasks.
+    Built with modern web technologies, it provides an intuitive interface for managing student data, attendance, assessments, and generating insightful reports.
+    """)
+
+    # Key Features
+    st.markdown("### ✨ **Key Features**")
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        **👥 Student Management**
+        - Add, edit, and manage student records
+        - Organize students by classes
+        - Track student information efficiently
+
+        **📊 Attendance Tracking**
+        - Daily attendance recording
+        - Visual attendance registers
+        - Attendance percentage calculations
+
+        **📈 Assessment & Grading**
+        - Create and manage assessments
+        - Record student marks
+        - Generate performance reports
+        """)
+
+    with col2:
+        st.markdown("""
+        **📋 Report Generation**
+        - Individual student report cards
+        - Class-wise performance analytics
+        - Excel export functionality
+
+        **🔐 User Management**
+        - Role-based access (Admin/Teacher)
+        - Secure authentication system
+        - User permission controls
+
+        **📊 Data Visualization**
+        - Interactive charts and graphs
+        - Performance trend analysis
+        - Attendance statistics
+        """)
+
+    # Technology Stack
+    st.markdown("### 🛠️ **Technology Stack**")
+    tech_col1, tech_col2, tech_col3 = st.columns(3)
+
+    with tech_col1:
+        st.markdown("""
+        **Frontend & UI**
+        - Streamlit
+        - Custom CSS styling
+        - Responsive design
+        """)
+
+    with tech_col2:
+        st.markdown("""
+        **Backend & Database**
+        - Python 3.14
+        - SQLite database
+        - Secure data storage
+        """)
+
+    with tech_col3:
+        st.markdown("""
+        **Data & Analytics**
+        - Pandas for data processing
+        - Plotly for visualizations
+        - Excel integration
+        """)
+
+    # How to Use
+    st.markdown("### 🚀 **Getting Started**")
+    st.info("""
+    **Default Login Credentials:**
+    - **Username:** `admin`
+    - **Password:** `admin123`
+
+    **Quick Start:**
+    1. Create classes in 'Class Management'
+    2. Add students in the 'Students' section
+    3. Set up subjects and assessments
+    4. Start recording attendance and marks
+    5. Generate reports and analytics
+    """)
+
+    # Developer Information
+    st.markdown("### 👨‍💻 **Developer**")
+    st.markdown("""
+    **Created by:** Shoaib Hassan
+    **GitHub:** [github.com/shhhoaib](https://github.com/shhhoaib)
+    **Project Repository:** [Class Management System](https://github.com/shhhoaib/class-management-system)
+
+    This project demonstrates modern web application development using Python and Streamlit,
+    showcasing best practices in data management, user interface design, and educational software development.
+    """)
+
+    # Version & Updates
+    st.markdown("### 📅 **Version Information**")
+    st.success("**Current Version:** v1.0.0 - Initial Release")
+    st.markdown("""
+    **Recent Updates:**
+    - ✅ Complete student management system
+    - ✅ Attendance tracking with visualizations
+    - ✅ Assessment and grading functionality
+    - ✅ Report generation and export features
+    - ✅ User authentication and role management
+    - ✅ Responsive web interface
+    """)
+
+    # Contact & Support
+    st.markdown("### 📞 **Support & Feedback**")
+    st.markdown("""
+    For questions, bug reports, or feature requests:
+    - 📧 **Email:** [your-email@example.com]
+    - 🐛 **Issues:** [GitHub Issues](https://github.com/shhhoaib/class-management-system/issues)
+    - 📖 **Documentation:** [README.md](https://github.com/shhhoaib/class-management-system/blob/main/README.md)
+
+    ---
+    *Built with ❤️ using Streamlit and Python*
+    """)
